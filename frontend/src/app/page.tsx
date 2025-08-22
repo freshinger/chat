@@ -20,7 +20,9 @@ export default function Home() {
         message: ev.data
       }]);
     }
-  
+    return () => {
+      socket.close();
+    }
   }, [socket]);
 
 const sendMessage = (e: FormEvent<HTMLFormElement>) => {
